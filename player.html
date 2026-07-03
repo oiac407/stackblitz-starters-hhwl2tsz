@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Cinemora | Player</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body data-page="player" class="player-page">
+    <main class="player-shell">
+      <div class="player-topbar">
+        <button id="player-back" class="icon-button" type="button" aria-label="Zurück">←</button>
+        <div>
+          <p id="player-kicker" class="eyebrow"></p>
+          <h1 id="player-title">Wird geladen...</h1>
+          <div id="player-rating" class="player-rating is-hidden" aria-label="Film bewerten"></div>
+        </div>
+      </div>
+      <div class="video-stage">
+        <video id="video-player" controls playsinline preload="metadata"></video>
+        <button id="next-episode-button" class="next-episode-button is-hidden" type="button">
+          <span>Nächste Folge</span><strong id="next-episode-title"></strong>
+        </button>
+        <div id="player-error" class="player-error is-hidden" role="alert">
+          <span class="player-error__icon">!</span>
+          <h2>Video kann nicht abgespielt werden</h2>
+          <p>Dieses Video ist kein direkter MP4-Link.</p>
+          <button id="player-error-back" class="button button--ghost" type="button">Zurück</button>
+        </div>
+      </div>
+    </main>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

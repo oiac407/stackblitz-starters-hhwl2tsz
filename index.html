@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Cinemora Login und Registrierung">
+    <title>Cinemora | Willkommen</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body data-page="login" class="auth-page">
+    <main class="auth-shell">
+      <a class="brand brand--large" href="/" aria-label="Cinemora Startseite">
+        <span class="brand__mark">C</span><span>CINEMORA</span>
+      </a>
+
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="auth-card__intro">
+          <p class="eyebrow">Dein Kino. Deine Geschichten.</p>
+          <h1 id="auth-title">Willkommen zurück</h1>
+          <p>Streame deine Favoriten auf jedem Gerät und mache genau dort weiter, wo du aufgehört hast.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Anmelden oder registrieren">
+          <button class="auth-tab is-active" id="login-tab" data-auth-tab="login" type="button" role="tab" aria-selected="true">Anmelden</button>
+          <button class="auth-tab" id="register-tab" data-auth-tab="register" type="button" role="tab" aria-selected="false">Registrieren</button>
+        </div>
+
+        <form id="login-form" class="auth-form" data-auth-panel="login">
+          <label class="field">
+            <span>E-Mail-Adresse</span>
+            <input id="login-email" name="email" type="email" autocomplete="email" placeholder="du@beispiel.de" required>
+          </label>
+          <label class="field">
+            <span>Passwort</span>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Mindestens 6 Zeichen" required>
+          </label>
+          <p id="login-error" class="form-message form-message--error" role="alert"></p>
+          <button class="button button--primary button--wide" type="submit">Anmelden</button>
+        </form>
+
+        <form id="register-form" class="auth-form is-hidden" data-auth-panel="register">
+          <label class="field">
+            <span>Benutzername</span>
+            <input id="register-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]+" placeholder="deinname" required>
+            <small>3-24 Zeichen: Buchstaben, Zahlen, Punkt, Unterstrich oder Bindestrich.</small>
+          </label>
+          <label class="field">
+            <span>E-Mail-Adresse</span>
+            <input id="register-email" name="email" type="email" autocomplete="email" placeholder="du@beispiel.de" required>
+          </label>
+          <label class="field">
+            <span>Passwort</span>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Mindestens 6 Zeichen" required>
+          </label>
+          <p id="register-error" class="form-message form-message--error" role="alert"></p>
+          <button class="button button--primary button--wide" type="submit">Konto erstellen</button>
+        </form>
+      </section>
+
+      <p class="auth-note">Mit der Anmeldung werden deine Liste und dein Wiedergabefortschritt sicher über Firebase synchronisiert.</p>
+    </main>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>Cinemora | Admin</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body data-page="admin">
+    <header id="site-header"></header>
+    <main class="page-main admin-page">
+      <section class="page-intro page-intro--admin">
+        <div>
+          <p class="eyebrow">Control Center</p>
+          <h1>Adminbereich</h1>
+          <p>Verwalte Katalog, Episoden und Benutzer zentral in Firestore.</p>
+        </div>
+        <div class="admin-status"><span></span> Live mit Firestore verbunden</div>
+      </section>
+
+      <nav class="admin-tabs" aria-label="Adminbereiche">
+        <button class="admin-tab is-active" data-admin-target="movies-panel" type="button">Filme</button>
+        <button class="admin-tab" data-admin-target="series-panel" type="button">Serien</button>
+        <button class="admin-tab" data-admin-target="episodes-panel" type="button">Episoden</button>
+        <button class="admin-tab" data-admin-target="users-panel" type="button">Benutzer</button>
+      </nav>
+
+      <section id="movies-panel" class="admin-panel">
+        <div class="admin-grid">
+          <article class="panel">
+            <div class="panel__heading"><div><p class="eyebrow">Katalog</p><h2>Film hinzufügen</h2></div></div>
+            <form id="movie-form" class="stack-form">
+              <label class="field"><span>Titel</span><input name="title" required></label>
+              <label class="field"><span>Beschreibung</span><textarea name="description" rows="3"></textarea></label>
+              <label class="field"><span>Bild-URL</span><input name="imageUrl" type="url" placeholder="https://..." required></label>
+              <label class="field"><span>Direkter MP4-Link</span><input name="videoUrl" type="url" placeholder="https://.../video.mp4" required></label>
+              <button class="button button--primary" type="submit">Film speichern</button>
+            </form>
+          </article>
+          <article class="panel panel--wide">
+            <div class="panel__heading">
+              <div><p class="eyebrow">Verwalten</p><h2>Alle Filme</h2></div>
+              <button id="delete-all-movies" class="button button--danger button--small" type="button">Alle Filme löschen</button>
+            </div>
+            <div id="admin-movies-list" class="admin-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="series-panel" class="admin-panel is-hidden">
+        <div class="admin-grid">
+          <article class="panel">
+            <div class="panel__heading"><div><p class="eyebrow">Katalog</p><h2>Serie hinzufügen</h2></div></div>
+            <form id="series-form" class="stack-form">
+              <label class="field"><span>Titel</span><input name="title" required></label>
+              <label class="field"><span>Beschreibung</span><textarea name="description" rows="4" required></textarea></label>
+              <label class="field"><span>Bild-URL</span><input name="imageUrl" type="url" placeholder="https://..." required></label>
+              <button class="button button--primary" type="submit">Serie speichern</button>
+            </form>
+          </article>
+          <article class="panel panel--wide">
+            <div class="panel__heading"><div><p class="eyebrow">Verwalten</p><h2>Alle Serien</h2></div></div>
+            <div id="admin-series-list" class="admin-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="episodes-panel" class="admin-panel is-hidden">
+        <div class="admin-grid">
+          <article class="panel">
+            <div class="panel__heading"><div><p class="eyebrow">Katalog</p><h2>Episode hinzufügen</h2></div></div>
+            <form id="episode-form" class="stack-form">
+              <label class="field"><span>Serie</span><select id="episode-series-select" name="seriesId" required></select></label>
+              <div class="form-columns">
+                <label class="field"><span>Staffel</span><input name="seasonNumber" type="number" min="1" value="1" required></label>
+                <label class="field"><span>Folge</span><input name="episodeNumber" type="number" min="1" value="1" required></label>
+              </div>
+              <label class="field"><span>Titel</span><input name="title" required></label>
+              <label class="field"><span>Beschreibung</span><textarea name="description" rows="3"></textarea></label>
+              <label class="field"><span>Direkter MP4-Link</span><input name="videoUrl" type="url" placeholder="https://.../video.mp4" required></label>
+              <button class="button button--primary" type="submit">Episode speichern</button>
+            </form>
+          </article>
+          <article class="panel panel--wide">
+            <div class="panel__heading"><div><p class="eyebrow">Verwalten</p><h2>Alle Episoden</h2></div></div>
+            <div id="admin-episodes-list" class="admin-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="users-panel" class="admin-panel is-hidden">
+        <article class="panel">
+          <div class="panel__heading"><div><p class="eyebrow">Zugänge</p><h2>Benutzer verwalten</h2></div></div>
+          <p class="panel__hint">Rollenänderungen werden sofort in Firestore gespeichert. Der eigene Admin-Account ist geschützt.</p>
+          <div id="admin-users-list" class="admin-list"></div>
+        </article>
+      </section>
+    </main>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <div id="modal-root"></div>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

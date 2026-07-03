@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>Cinemora | Profil</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body data-page="profile">
+    <header id="site-header"></header>
+    <main class="page-main profile-page">
+      <section class="page-intro">
+        <p class="eyebrow">Dein Konto</p>
+        <h1>Profil</h1>
+        <p>Verwalte deine persönlichen Angaben und deinen Zugang.</p>
+      </section>
+
+      <section class="profile-layout">
+        <article class="profile-card">
+          <div id="profile-avatar" class="profile-avatar">C</div>
+          <div>
+            <p class="profile-label">Benutzername</p>
+            <h2 id="profile-username">Wird geladen...</h2>
+            <p id="profile-email"></p>
+            <span id="profile-role" class="role-badge"></span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__heading">
+            <div><p class="eyebrow">Profil bearbeiten</p><h2>Benutzername ändern</h2></div>
+          </div>
+          <form id="username-form" class="stack-form">
+            <label class="field">
+              <span>Neuer Benutzername</span>
+              <input id="new-username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]+" required>
+            </label>
+            <p id="username-error" class="form-message form-message--error" role="alert"></p>
+            <button class="button button--primary" type="submit">Änderung speichern</button>
+          </form>
+          <div class="panel__footer">
+            <button id="logout-button" class="button button--ghost" type="button">Abmelden</button>
+          </div>
+        </article>
+      </section>
+    </main>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <div id="modal-root"></div>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

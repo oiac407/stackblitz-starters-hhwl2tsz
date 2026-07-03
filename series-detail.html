@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>Cinemora | Serie</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body data-page="series-detail">
+    <header id="site-header"></header>
+    <main>
+      <section id="series-hero" class="hero hero--detail"><div class="hero__skeleton"></div></section>
+      <section class="content-section content-section--flush detail-rating-section" aria-labelledby="series-rating-title">
+        <article class="rating-panel">
+          <div>
+            <p class="eyebrow">Community</p>
+            <h2 id="series-rating-title">Serie bewerten</h2>
+            <p id="series-rating-summary" class="rating-panel__summary">Noch keine Bewertungen</p>
+          </div>
+          <div id="series-rating-picker" class="rating-picker" role="radiogroup" aria-label="Serie bewerten"></div>
+        </article>
+      </section>
+      <section class="content-section episode-section">
+        <div class="section-heading section-heading--controls">
+          <div><p class="eyebrow">Episoden</p><h2>Staffeln & Folgen</h2></div>
+          <label class="select-field">
+            <span class="sr-only">Staffel auswählen</span>
+            <select id="season-select" aria-label="Staffel auswählen"></select>
+          </label>
+        </div>
+        <div id="episodes-row" class="episode-row"></div>
+      </section>
+    </main>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <div id="modal-root"></div>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

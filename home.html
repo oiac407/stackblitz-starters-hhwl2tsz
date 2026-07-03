@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>Cinemora | Home</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body data-page="home">
+    <header id="site-header"></header>
+    <main>
+      <section id="home-hero" class="hero hero--home" aria-live="polite">
+        <div class="hero__skeleton"></div>
+      </section>
+
+      <div class="content-stack content-stack--overlap">
+        <section class="content-section" aria-labelledby="continue-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">Dein Verlauf</p><h2 id="continue-title">Weiter schauen</h2></div>
+          </div>
+          <div id="continue-row" class="card-row"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="list-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">Für später gespeichert</p><h2 id="list-title">Meine Liste</h2></div>
+          </div>
+          <div id="my-list-row" class="card-row"></div>
+        </section>
+
+        <section class="content-section" aria-labelledby="movies-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">Filmabend</p><h2 id="movies-title">Alle Filme</h2></div>
+          </div>
+          <div id="movies-row" class="card-row"></div>
+        </section>
+      </div>
+    </main>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <div id="modal-root"></div>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>
